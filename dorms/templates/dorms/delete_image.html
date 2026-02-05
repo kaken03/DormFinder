@@ -1,0 +1,32 @@
+{% extends 'dorms/base.html' %}
+
+{% block title %}Delete Image - DormFinder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4">Delete Image</h3>
+                
+                <div class="alert alert-warning">
+                    <h5>Are you sure?</h5>
+                    <p>This will permanently delete this image from the dorm listing.</p>
+                </div>
+
+                <div class="card mb-3">
+                    <img src="{{ image.image }}" class="card-img-top" alt="Image to delete" style="max-height: 300px; object-fit: cover;">
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Delete Image</button>
+                        <a href="{% url 'edit_dorm' image.dorm.pk %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

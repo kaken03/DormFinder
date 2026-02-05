@@ -1,0 +1,116 @@
+{% extends 'dorms/base.html' %}
+
+{% block title %}Create Dorm - DormFinder{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">Create New Dorm Listing</h3>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Dorm Details -->
+                    <!-- <h5 class="mb-3">Dorm Details</h5> -->
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">Dorm Name *</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="alert alert-danger mt-1">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">Description *</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="alert alert-danger mt-1">{{ form.description.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.price.id_for_label }}" class="form-label">Price per Month (₱) *</label>
+                        {{ form.price }}
+                        {% if form.price.errors %}
+                            <div class="alert alert-danger mt-1">{{ form.price.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.location.id_for_label }}" class="form-label">Location *</label>
+                        {{ form.location }}
+                        {% if form.location.errors %}
+                            <div class="alert alert-danger mt-1">{{ form.location.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.availability.id_for_label }}" class="form-label">Availability *</label>
+                        {{ form.availability }}
+                        {% if form.availability.errors %}
+                            <div class="alert alert-danger mt-1">{{ form.availability.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Dorm Images -->
+                    <hr class="my-4">
+                    <h5 class="mb-3">Dorm Images (Optional)</h5>
+                    <p class="text-muted">Upload up to 3 images of your dorm. You can add more images later.</p>
+                    
+                    {{ image_formset.management_form }}
+                    
+                    {% if image_formset.non_form_errors %}
+                        <div class="alert alert-danger mb-3">{{ image_formset.non_form_errors }}</div>
+                    {% endif %}
+
+                    <div id="image-forms">
+                        {% for image_form in image_formset %}
+                            <div class="image-form mb-3" style="padding: 15px; border: 1px solid #e0e0e0; border-radius: 5px;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="form-label mb-0">Image {{ forloop.counter }}</label>
+                                    {% if forloop.counter > 1 %}
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.parentElement.style.display='none'">Remove</button>
+                                    {% endif %}
+                                </div>
+                                {{ image_form.image }}
+                                {% if image_form.image.errors %}
+                                    <div class="alert alert-danger mt-1">{{ image_form.image.errors }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger mb-3">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">Create Dorm</button>
+                        <a href="{% url 'owner_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+// Simple script to show/hide image form fields
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('.image-form');
+    forms.forEach((form, index) => {
+        // Hide empty forms by default
+        if (!form.querySelector('input[type="file"]').value) {
+            if (index > 2) {
+                form.style.display = 'none';
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}
